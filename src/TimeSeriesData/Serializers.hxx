@@ -109,7 +109,6 @@ namespace TimeSeriesLibrary
         node >> FileParse::Child{tag.projectName(), data.ProjectName};
         node >> FileParse::Child{tag.protectedTag(), data.Protected};
         node >> FileParse::Child{tag.description(), data.Description};
-        node >> FileParse::Child{tag.color(), data.Color};
         node >> FileParse::Child{tag.source(), data.Source};
         node >> FileParse::Child{tag.timeAxis(), data.axis};
         node >> FileParse::Child{tag.series(), data.series};
@@ -125,7 +124,6 @@ namespace TimeSeriesLibrary
         node << FileParse::Child{tag.projectName(), data.ProjectName};
         node << FileParse::Child{tag.protectedTag(), data.Protected};
         node << FileParse::Child{tag.description(), data.Description};
-        node << FileParse::Child{tag.color(), data.Color};
         node << FileParse::Child{tag.source(), data.Source};
         node << FileParse::Child{tag.timeAxis(), data.axis};
         node << FileParse::Child{tag.series(), data.series};

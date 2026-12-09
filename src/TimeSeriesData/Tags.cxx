@@ -69,11 +69,6 @@ namespace TimeSeriesLibrary
         return description_;
     }
 
-    std::string Tags::color() const
-    {
-        return color_;
-    }
-
     std::string Tags::source() const
     {
         return source_;

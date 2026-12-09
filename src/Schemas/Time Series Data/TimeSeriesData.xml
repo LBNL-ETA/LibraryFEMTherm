@@ -5,7 +5,6 @@
 		<UUID>b07f74f8-6047-8c62-7c80-46a40a50ba32</UUID>
 		<Name>USA_MN_Minneapolis-St.Paul.Intl.AP.726580_TMY3</Name>
 		<Protected>false</Protected>
-		<Color>0x1F6FB4</Color>
 		<Source>Imported</Source>
 		<TimeAxis>
 			<Month>1</Month>
@@ -39,7 +38,6 @@
 		<UUID>b76fb6f0-859d-629f-6a90-3eb40b3fa88f</UUID>
 		<Name>USA_MN_Minneapolis-St.Paul.Intl.AP.726580_TMY3 interior (EN 15026 / DIN 4108, normal)</Name>
 		<Protected>false</Protected>
-		<Color>0xFF0000</Color>
 		<Source>Standard - interior</Source>
 		<TimeAxis>
 			<Month>1</Month>
@@ -61,7 +59,6 @@
 		<UUID>43bb7c9e-0be9-9e82-d265-577800930b32</UUID>
 		<Name>USA_TX_Houston-Bush.Intercontinental.AP.722430_TMY3</Name>
 		<Protected>false</Protected>
-		<Color>0x1F6FB4</Color>
 		<Source>Imported</Source>
 		<TimeAxis>
 			<Month>1</Month>
@@ -95,7 +92,6 @@
 		<UUID>cbb48753-9cd4-e369-4fe6-c3650ddcd579</UUID>
 		<Name>USA_TX_Houston-Bush.Intercontinental.AP.722430_TMY3 interior (EN 15026 / DIN 4108, normal)</Name>
 		<Protected>false</Protected>
-		<Color>0xFF0000</Color>
 		<Source>Standard - interior</Source>
 		<TimeAxis>
 			<Month>1</Month>

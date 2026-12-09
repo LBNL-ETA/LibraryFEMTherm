@@ -17,7 +17,6 @@ namespace
         TimeSeriesData data;
         data.UUID = sampleUuid;
         data.Name = "Golden CO";
-        data.Color = "0x1F6FB4";
         data.Source = "Imported";
         data.series = {Series{SeriesRole::AirTemperature, {21.3, 21.1, 20.8}},
                          Series{SeriesRole::RelativeHumidity, {0.52, 0.55, 0.57}}};
@@ -43,10 +42,6 @@ TEST(TestTimeSeriesFingerprint, ChangesOnAnyMetadataField)
     auto renamed{makeSample()};
     renamed.Name = "Renamed";
     EXPECT_NE(TimeSeriesLibrary::datasetFingerprint(renamed), baseline);
-
-    auto recolored{makeSample()};
-    recolored.Color = "0xFF0000";
-    EXPECT_NE(TimeSeriesLibrary::datasetFingerprint(recolored), baseline);
 
     auto reassigned{makeSample()};
     reassigned.ProjectName = "Office model";

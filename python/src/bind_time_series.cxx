@@ -223,7 +223,6 @@ namespace
                              std::optional<std::string> uuid,
                              std::optional<std::string> projectName,
                              std::optional<std::string> description,
-                             std::string color,
                              std::optional<std::string> source,
                              const bool isProtected) {
                      return TimeSeriesData{.UUID = uuid.value_or(LibraryCommon::randomUuid()),
@@ -231,7 +230,6 @@ namespace
                                            .ProjectName = std::move(projectName),
                                            .Protected = isProtected,
                                            .Description = std::move(description),
-                                           .Color = std::move(color),
                                            .Source = std::move(source),
                                            .axis = axis,
                                            .series = std::move(series)};
@@ -242,7 +240,6 @@ namespace
                  py::arg("uuid") = py::none(),
                  py::arg("project_name") = py::none(),
                  py::arg("description") = py::none(),
-                 py::arg("color") = std::string{"0x1F6FB4"},
                  py::arg("source") = py::none(),
                  py::arg("protected_") = false)
             .def_readwrite("uuid", &TimeSeriesData::UUID)
@@ -250,7 +247,6 @@ namespace
             .def_readwrite("project_name", &TimeSeriesData::ProjectName)
             .def_readwrite("protected_", &TimeSeriesData::Protected)
             .def_readwrite("description", &TimeSeriesData::Description)
-            .def_readwrite("color", &TimeSeriesData::Color)
             .def_readwrite("source", &TimeSeriesData::Source)
             .def_readwrite("axis", &TimeSeriesData::axis)
             .def_readwrite("series", &TimeSeriesData::series)
@@ -295,7 +291,7 @@ namespace
         mod.def("series_role_strings", &TimeSeriesLibrary::seriesRoleStrings);
         mod.def("content_uuid", &TimeSeriesLibrary::contentUuid, py::arg("data"),
                 "The deterministic UUID of the dataset's content (roles, values and axis): the same data "
-                "imported twice lands on one record. Name, colour and the other metadata play no part.");
+                "imported twice lands on one record. Name and the other metadata play no part.");
         mod.def("axis_after", &TimeSeriesLibrary::axisAfter, py::arg("axis"), py::arg("steps"),
                 "The axis `steps` rows later, wrapping at the end of the nominal year, the remaining steps kept.");
         mod.def("start_label", &TimeSeriesLibrary::startLabel, py::arg("axis"),

@@ -20,7 +20,6 @@ namespace
         data.UUID = "11111111-2222-3333-4444-555555555555";
         data.Name = "Sample exterior";
         data.Protected = true;
-        data.Color = "0x2A6ACC";
         data.Source = "Imported";
         data.series = {Series{SeriesRole::AirTemperature, {21.3, 21.1, 20.8}},
                          Series{SeriesRole::RelativeHumidity, {0.52, 0.55, 0.57}},
@@ -74,7 +73,6 @@ TEST(TestTimeSeriesData, DBSaveLoadRoundTrip)
     EXPECT_TRUE(record->Protected);
     ASSERT_TRUE(record->Source.has_value());
     EXPECT_EQ(record->Source.value(), "Imported");
-    EXPECT_EQ(record->Color, "0x2A6ACC");
     ASSERT_EQ(record->series.size(), 3U);
     EXPECT_EQ(record->series[0].role, SeriesRole::AirTemperature);
     ASSERT_EQ(record->series[0].values.size(), 3U);
@@ -150,7 +148,9 @@ TEST(TestTimeSeriesData, ContentUuidIsPinned)
     // utility. Datasets already in archives carry this UUID, so the value is a contract:
     // a refactor that moves it silently re-identifies every imported dataset.
     EXPECT_EQ(TimeSeriesLibrary::contentUuid(makeSample()), "bee1c22f-e0ef-8399-31ce-a9945b381369");
-    EXPECT_EQ(TimeSeriesLibrary::datasetFingerprint(makeSample()), 12072969643835789468ULL);
+    // The fingerprint moved once, when the dataset lost its Color: an archive written before
+    // that has its time series entries written again at the next save, which is harmless.
+    EXPECT_EQ(TimeSeriesLibrary::datasetFingerprint(makeSample()), 9351151670870213826ULL);
 }
 
 TEST(TestTimeSeriesData, ContentUuidIgnoresEnvelopeAndSeriesOrder)

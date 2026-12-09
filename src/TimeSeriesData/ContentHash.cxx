@@ -96,7 +96,6 @@ namespace TimeSeriesLibrary
             consumeOptionalText(hasher, data.ProjectName);
             hasher.consume(data.Protected ? 1ULL : 0ULL);
             consumeOptionalText(hasher, data.Description);
-            consumeText(hasher, data.Color);
             consumeOptionalText(hasher, data.Source);
         }
     }   // namespace
