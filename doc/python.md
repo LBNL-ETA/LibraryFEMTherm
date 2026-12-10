@@ -11,7 +11,7 @@ pip install libraryfemtherm
 Or build from source:
 
 ```bash
-cmake --preset python-release
+cmake --preset python
 cmake --build --preset python-release --target pylibraryfemtherm
 ```
 
